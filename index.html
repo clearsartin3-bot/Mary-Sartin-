@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LazaDrop PH | Trendy Streetwear, Fashion & Everyday Tech</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <style>
+    :root {
+      --laz-orange: #ff5500;
+      --laz-pink: #f50057;
+      --laz-purple: #7b1fa2;
+      --laz-gradient: linear-gradient(135deg, #ff5500 0%, #f50057 55%, #7b1fa2 100%);
+      --laz-gradient-soft: linear-gradient(135deg, rgba(255, 85, 0, 0.08) 0%, rgba(245, 0, 87, 0.08) 100%);
+      --bg-light: #f4f5f7;
+      --text-dark: #18181b;
+      --text-muted: #6b7280;
+      --card-radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Top Utility Bar */
+    .top-strip {
+      background: #141418;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+    }
+
+    /* Sticky Main Navbar */
+    .main-navbar {
+      background: var(--laz-gradient);
+      box-shadow: 0 4px 20px rgba(245, 0, 87, 0.22);
+      z-index: 1030;
+    }
+
+    .brand-logo {
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: -0.5px;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: #ffea00;
+      color: #18181b;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrapper select {
+      border: none;
+      background: #f8fafc;
+      border-radius: 9px 0 0 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      padding: 0.55rem 0.75rem;
+      max-width: 145px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-wrapper input {
+      border: none;
+      outline: none;
+      box-shadow: none !important;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .btn-search {
+      background: var(--laz-gradient);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.5rem 1.15rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .btn-search:hover {
+      opacity: 0.93;
+      color: #fff;
+    }
+
+    .nav-icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 11px;
+      padding: 0.5rem 0.8rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Carousel */
+    .hero-carousel {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-slide {
+      min-height: 330px;
+      padding: 2.5rem;
+      color: #fff;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-1 {
+      background: linear-gradient(120deg, #ff512f 0%, #dd2476 100%);
+    }
+
+    .slide-2 {
+      background: linear-gradient(120deg, #1e1b4b 0%, #6d28d9 55%, #ec4899 100%);
+    }
+
+    .slide-3 {
+      background: linear-gradient(120deg, #0f172a 0%, #0284c7 60%, #10b981 100%);
+    }
+
+    .hero-img-float {
+      max-height: 250px;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      object-fit: cover;
+      transform: rotate(2deg);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-carousel:hover .hero-img-float {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .voucher-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px dashed #ffea00;
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voucher-pill:hover {
+      background: #ffea00;
+      color: #18181b;
+    }
+
+    /* Flash Deals Section */
+    .flash-card-header {
+      background: linear-gradient(90deg, #fff1eb 0%, #ace0f9 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #fff0f5 100%);
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .countdown-box {
+      background: #18181b;
+      color: #ffea00;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      min-width: 34px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .flash-mini-card {
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .flash-mini-card:hover {
+      border-color: var(--laz-orange);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 85, 0, 0.12);
+    }
+
+    /* Category Pills */
+    .cat-pill {
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--laz-pink);
+      color: var(--laz-pink);
+    }
+
+    .cat-pill.active {
+      background: var(--laz-gradient);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(245, 0, 87, 0.28);
+    }
+
+    /* Product Cards */
+    .product-card {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+      border-color: rgba(255, 85, 0, 0.45);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      padding-top: 100%;
+      overflow: hidden;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--laz-gradient);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+      box-shadow: 0 3px 8px rgba(245, 0, 87, 0.3);
+    }
+
+    .mall-badge {
+      background: #d90429;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .wishlist-float-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      z-index: 2;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      transition: all 0.2s;
+    }
+
+    .wishlist-float-btn:hover,
+    .wishlist-float-btn.active {
+      color: #f50057;
+      transform: scale(1.1);
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.65rem;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--laz-orange);
+    }
+
+    .price-current {
+      color: var(--laz-orange);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .price-original {
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-size: 0.8rem;
+    }
+
+    /* Quick View Variant Buttons */
+    .variant-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .variant-btn:hover {
+      border-color: var(--laz-orange);
+    }
+
+    .variant-btn.active {
+      border-color: var(--laz-orange);
+      background: rgba(255, 85, 0, 0.08);
+      color: var(--laz-orange);
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2.5px var(--laz-orange);
+      transform: scale(1.12);
+    }
+
+    /* Gradient Primary Button */
+    .btn-laz {
+      background: var(--laz-gradient);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-laz:hover {
+      color: #fff;
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(245, 0, 87, 0.28);
+    }
+
+    .btn-laz-outline {
+      border: 1.5px solid var(--laz-orange);
+      color: var(--laz-orange);
+      background: rgba(255, 85, 0, 0.05);
+      font-weight: 700;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-laz-outline:hover {
+      background: var(--laz-orange);
+      color: #fff;
+    }
+
+    /* Cart Offcanvas */
+    .cart-item-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .cart-item-card.selected {
+      border-color: rgba(255, 85, 0, 0.5);
+      background: #fffdfb;
+    }
+
+    /* Dropshipping 4-Step Progress Tracker */
+    .tracker-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 20px 0 10px;
+    }
+
+    .tracker-steps::before {
+      content: '';
+      position: absolute;
+      top: 17px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .tracker-progress-bar {
+      position: absolute;
+      top: 17px;
+      left: 10%;
+      height: 4px;
+      background: var(--laz-gradient);
+      z-index: 2;
+      transition: width 0.4s ease;
+    }
+
+    .tracker-step {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      width: 25%;
+    }
+
+    .tracker-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .tracker-step.completed .tracker-icon {
+      background: var(--laz-gradient);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(245, 0, 87, 0.3);
+    }
+
+    .tracker-step.current .tracker-icon {
+      background: #ffea00;
+      color: #18181b;
+      box-shadow: 0 0 0 4px rgba(255, 234, 0, 0.35);
+      animation: pulseStep 1.5s infinite;
+    }
+
+    @keyframes pulseStep {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .tracker-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.2;
+    }
+
+    /* Footer */
+    footer {
+      background: #141418;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero-slide {
+        padding: 1.5rem;
+        min-height: 270px;
+      }
+      .search-wrapper select {
+        max-width: 105px;
+        font-size: 0.78rem;
+        padding: 0.5rem 0.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Announcement Strip -->
+  <div class="top-strip py-1.5 d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-truck text-warning me-1"></i> Free Nationwide Shipping on orders ₱1,500+</span>
+        <span>•</span>
+        <span><i class="bi bi-shield-check text-info me-1"></i> 100% Buyer Protection & COD Available</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-warning fw-semibold">Promo Codes: <code>WELCOME100</code> &amp; <code>FREESHIP</code></span>
+        <a href="#catalogSection" class="text-white text-decoration-none">Daily Drops</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-navbar sticky-top py-2.5">
+    <div class="container">
+      <div class="row g-2 align-items-center">
+        <!-- Brand Logo -->
+        <div class="col-6 col-lg-3 d-flex align-items-center">
+          <a href="#" class="brand-logo text-decoration-none" onclick="resetAllFilters(); return false;">
+            <i class="bi bi-bag-heart-fill text-warning"></i>
+            <span>LazaDrop</span>
+            <span class="brand-badge">PH</span>
+          </a>
+        </div>
+
+        <!-- Mobile Quick Action Icons -->
+        <div class="col-6 d-flex d-lg-none justify-content-end gap-2">
+          <button class="nav-icon-btn position-relative px-2.5" data-bs-toggle="modal" data-bs-target="#wishlistModal" title="Wishlist">
+            <i class="bi bi-heart-fill"></i>
+            <span id="mobileWishlistBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">0</span>
+          </button>
+          <button class="nav-icon-btn position-relative px-2.5" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" title="Cart">
+            <i class="bi bi-cart3"></i>
+            <span id="mobileCartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">0</span>
+          </button>
+          <button class="nav-icon-btn px-2.5" id="mobileAccountBtn" onclick="openAccountOrOrders()">
+            <i class="bi bi-person-circle"></i>
+          </button>
+        </div>
+
+        <!-- Live Search Bar with Category Dropdown -->
+        <div class="col-12 col-lg-5">
+          <div class="search-wrapper">
+            <select id="navCategorySelect" aria-label="Category filter">
+              <option value="All">All Categories</option>
+              <option value="Men's Apparel">Men's Apparel</option>
+              <option value="Women's Fashion">Women's Fashion</option>
+              <option value="Gadgets">Gadgets</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <input type="text" id="liveSearchInput" class="form-control" placeholder="Search streetwear, sneakers, wireless earbuds..." autocomplete="off" />
+            <button type="button" id="clearSearchBtn" class="btn btn-sm text-muted d-none" title="Clear search">
+              <i class="bi bi-x-circle-fill"></i>
+            </button>
+            <button type="button" class="btn-search" onclick="applyFilters()">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Action Buttons -->
+        <div class="col-lg-4 d-none d-lg-flex justify-content-end align-items-center gap-2">
+          <!-- My Orders Button -->
+          <button class="nav-icon-btn position-relative" data-bs-toggle="modal" data-bs-target="#ordersModal" onclick="renderOrdersModal()">
+            <i class="bi bi-box-seam me-1"></i> Orders
+            <span id="navOrdersBadge" class="badge bg-warning text-dark ms-1">0</span>
+          </button>
+
+          <!-- Wishlist Trigger -->
+          <button class="nav-icon-btn position-relative" data-bs-toggle="modal" data-bs-target="#wishlistModal" onclick="renderWishlistModal()">
+            <i class="bi bi-heart-fill me-1"></i>
+            <span id="navWishlistBadge" class="badge bg-warning text-dark">0</span>
+          </button>
+
+          <!-- Cart Drawer Trigger -->
+          <button class="nav-icon-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            <i class="bi bi-cart3 me-1"></i> Cart
+            <span id="navCartBadge" class="badge bg-warning text-dark ms-1">0</span>
+          </button>
+
+          <!-- Mock Account Login / User Profile Dropdown -->
+          <div id="authHeaderSlot">
+            <button class="nav-icon-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+              <i class="bi bi-person-circle me-1"></i> Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container my-4">
+
+    <!-- HERO CAROUSEL & FLASH DEALS SECTION -->
+    <section class="row g-3 mb-4">
+      <!-- Bootstrap 5 Carousel Banner -->
+      <div class="col-lg-8">
+        <div id="heroPromoCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroPromoCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroPromoCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroPromoCarousel" data-bs-slide-to="2"></button>
+          </div>
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="hero-slide slide-1">
+                <div class="row align-items-center w-100 g-3">
+                  <div class="col-md-7">
+                    <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1 rounded-pill">
+                      <i class="bi bi-lightning-fill"></i> 11.15 MEGA PAYDAY DROP
+                    </span>
+                    <h1 class="display-6 fw-extrabold mb-2">Streetwear &amp; Sneakers Up to 65% OFF</h1>
+                    <p class="mb-3 opacity-90 small">Direct-from-warehouse dropshipping prices with nationwide Cash on Delivery.</p>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                      <button class="btn btn-light fw-bold px-4 py-2 rounded-pill text-danger" onclick="scrollToCatalog('All')">
+                        Shop Now <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                      <div class="voucher-pill" onclick="copyAndApplyVoucher('WELCOME100')">
+                        <i class="bi bi-ticket-perforated-fill text-warning"></i>
+                        <span>Code: WELCOME100</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 d-none d-md-flex justify-content-center">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80" alt="Streetwear Sneakers" class="hero-img-float img-fluid" onerror="handleImgError(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="hero-slide slide-2">
+                <div class="row align-items-center w-100 g-3">
+                  <div class="col-md-7">
+                    <span class="badge bg-info text-dark fw-bold mb-2 px-3 py-1 rounded-pill">
+                      <i class="bi bi-stars"></i> NEW SEASON COLLECTION
+                    </span>
+                    <h2 class="display-6 fw-extrabold mb-2">Oversized Tees, Cargo &amp; Urban Bags</h2>
+                    <p class="mb-3 opacity-90 small">Curated Manila street style essentials refreshed every 24 hours.</p>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                      <button class="btn btn-warning fw-bold px-4 py-2 rounded-pill text-dark" onclick="scrollToCatalog(`Men's Apparel`)">
+                        Explore Apparel
+                      </button>
+                      <div class="voucher-pill" onclick="copyAndApplyVoucher('FREESHIP')">
+                        <i class="bi bi-truck text-warning"></i>
+                        <span>Code: FREESHIP</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 d-none d-md-flex justify-content-center">
+                    <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=600&q=80" alt="Urban Streetwear" class="hero-img-float img-fluid" onerror="handleImgError(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <div class="hero-slide slide-3">
+                <div class="row align-items-center w-100 g-3">
+                  <div class="col-md-7">
+                    <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1 rounded-pill">
+                      <i class="bi bi-cpu-fill"></i> EVERYDAY TECH &amp; AUDIO
+                    </span>
+                    <h2 class="display-6 fw-extrabold mb-2">Smartwatches, ANC Buds &amp; Desk Gear</h2>
+                    <p class="mb-3 opacity-90 small">Upgrade your daily carry with high-rated tech accessories under ₱1,999.</p>
+                    <button class="btn btn-light fw-bold px-4 py-2 rounded-pill text-primary" onclick="scrollToCatalog('Gadgets')">
+                      Browse Gadgets <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                  <div class="col-md-5 d-none d-md-flex justify-content-center">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Wireless Headphones" class="hero-img-float img-fluid" onerror="handleImgError(this)" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroPromoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroPromoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Flash Deals Live Countdown Card -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100" style="border-radius: 18px; overflow: hidden;">
+          <div class="flash-card-header p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fw-extrabold text-danger fs-5">
+                <i class="bi bi-lightning-charge-fill"></i> FLASH DEALS
+              </span>
+              <div class="text-muted small">Limited warehouse stock</div>
+            </div>
+            <div class="d-flex align-items-center gap-1" id="flashCountdown">
+              <span class="countdown-box" id="cdHours">05</span>
+              <span class="fw-bold">:</span>
+              <span class="countdown-box" id="cdMinutes">38</span>
+              <span class="fw-bold">:</span>
+              <span class="countdown-box" id="cdSeconds">59</span>
+            </div>
+          </div>
+          <div class="card-body p-3 d-flex flex-column justify-content-between">
+            <div id="flashDealsContainer" class="row g-2">
+              <!-- Populated via JS with top 2 hot flash deals -->
+            </div>
+            <div class="mt-3 p-2.5 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--laz-gradient-soft); border: 1px dashed var(--laz-pink);">
+              <div class="small">
+                <strong class="text-danger">New Buyer Gift:</strong> ₱100 OFF min. ₱500
+              </div>
+              <button class="btn btn-sm btn-laz px-3" onclick="copyAndApplyVoucher('WELCOME100')">Claim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG & FILTER CONTROLS -->
+    <section id="catalogSection" class="pt-2">
+      <!-- Category Pills Row -->
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex gap-2 overflow-auto pb-1" id="categoryPillsContainer">
+          <button class="cat-pill active" data-category="All" onclick="selectCategory('All')">
+            <i class="bi bi-grid-fill me-1"></i> All Products
+          </button>
+          <button class="cat-pill" data-category="Men's Apparel" onclick="selectCategory(`Men's Apparel`)">
+            <i class="bi bi-person-standing me-1"></i> Men's Apparel
+          </button>
+          <button class="cat-pill" data-category="Women's Fashion" onclick="selectCategory(`Women's Fashion`)">
+            <i class="bi bi-bag-heart me-1"></i> Women's Fashion
+          </button>
+          <button class="cat-pill" data-category="Gadgets" onclick="selectCategory('Gadgets')">
+            <i class="bi bi-headphones me-1"></i> Gadgets &amp; Tech
+          </button>
+          <button class="cat-pill" data-category="Accessories" onclick="selectCategory('Accessories')">
+            <i class="bi bi-watch me-1"></i> Sneakers &amp; Bags
+          </button>
+        </div>
+
+        <div class="text-muted small fw-semibold">
+          Showing <span id="productCountLabel" class="text-dark fw-bold">14</span> items
+        </div>
+      </div>
+
+      <!-- Advanced Filter & Sort Toolbar -->
+      <div class="card border-0 shadow-sm mb-4" style="border-radius: 14px;">
+        <div class="card-body py-2.5 px-3">
+          <div class="row g-2 align-items-center">
+            <!-- Price Range Inputs -->
+            <div class="col-12 col-md-6 col-lg-5">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="small fw-bold text-secondary"><i class="bi bi-funnel-fill text-danger me-1"></i>Price (₱):</span>
+                <input type="number" id="minPriceInput" class="form-control form-control-sm" style="width: 95px;" placeholder="Min ₱" min="0" />
+                <span class="text-muted">-</span>
+                <input type="number" id="maxPriceInput" class="form-control form-control-sm" style="width: 95px;" placeholder="Max ₱" min="0" />
+                <button class="btn btn-sm btn-laz px-3" onclick="applyFilters()">Apply</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="resetAllFilters()" title="Reset Filters">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Price Presets -->
+            <div class="col-12 col-md-6 col-lg-4 d-flex gap-1 flex-wrap">
+              <button class="btn btn-sm btn-light border small" onclick="setPricePreset(0, 500)">Under ₱500</button>
+              <button class="btn btn-sm btn-light border small" onclick="setPricePreset(500, 1200)">₱500 – ₱1,200</button>
+              <button class="btn btn-sm btn-light border small" onclick="setPricePreset(1200, 5000)">₱1,200+</button>
+            </div>
+
+            <!-- Sort By Dropdown -->
+            <div class="col-12 col-lg-3 d-flex align-items-center justify-content-lg-end gap-2">
+              <label for="sortSelect" class="small fw-bold text-secondary text-nowrap">Sort By:</label>
+              <select id="sortSelect" class="form-select form-select-sm" style="max-width: 190px;" onchange="applyFilters()">
+                <option value="featured">Featured Drops</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated (4.8★+)</option>
+                <option value="bestselling">Best Selling</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="row g-3 g-md-4">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyCatalogState" class="text-center py-5 d-none">
+        <div class="display-4 text-muted mb-2"><i class="bi bi-search"></i></div>
+        <h5 class="fw-bold">No matching products found</h5>
+        <p class="text-muted small">Try adjusting your price range, category, or search keywords.</p>
+        <button class="btn btn-laz px-4" onclick="resetAllFilters()">Reset All Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-5 pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-bag-heart-fill text-warning fs-4"></i>
+            <span class="fw-extrabold fs-4 text-white">LazaDrop PH</span>
+          </div>
+          <p class="small text-secondary">
+            Your #1 Philippine dropshipping destination for viral streetwear, everyday gadgets, sneakers, and lifestyle accessories. Fast warehouse dispatch with COD &amp; GCash support.
+          </p>
+          <div class="d-flex gap-2">
+            <span class="badge bg-dark border border-secondary px-2.5 py-2">Cash on Delivery</span>
+            <span class="badge bg-dark border border-secondary px-2.5 py-2 text-info">GCash</span>
+            <span class="badge bg-dark border border-secondary px-2.5 py-2 text-warning">Visa / Mastercard</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white fw-bold mb-3">Shop Categories</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#catalogSection" class="text-secondary text-decoration-none" onclick="selectCategory(`Men's Apparel`)">Men's Apparel</a></li>
+            <li><a href="#catalogSection" class="text-secondary text-decoration-none" onclick="selectCategory(`Women's Fashion`)">Women's Fashion</a></li>
+            <li><a href="#catalogSection" class="text-secondary text-decoration-none" onclick="selectCategory('Gadgets')">Tech &amp; Gadgets</a></li>
+            <li><a href="#catalogSection" class="text-secondary text-decoration-none" onclick="selectCategory('Accessories')">Sneakers &amp; Bags</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Customer Care</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#" class="text-secondary text-decoration-none" data-bs-toggle="modal" data-bs-target="#ordersModal" onclick="renderOrdersModal()">Track My Dropship Order</a></li>
+            <li><a href="#" class="text-secondary text-decoration-none" onclick="copyAndApplyVoucher('WELCOME100'); return false;">Claim ₱100 Voucher (WELCOME100)</a></li>
+            <li><a href="#" class="text-secondary text-decoration-none" onclick="copyAndApplyVoucher('FREESHIP'); return false;">Claim Free Shipping (FREESHIP)</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Fulfillment Hubs</h6>
+          <p class="small text-secondary mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Metro Manila Local Hub (1–3 Days)</p>
+          <p class="small text-secondary mb-0"><i class="bi bi-airplane-fill text-warning me-1"></i> Shenzhen &amp; Seoul Express (4–7 Days)</p>
+        </div>
+      </div>
+      <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
+        <span>&copy; 2026 LazaDrop Philippines. Built for seamless e-commerce.</span>
+        <span>All prices in Philippine Peso (₱ PHP).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PRODUCT QUICK-VIEW MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-body p-0">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3 bg-white p-2 rounded-circle shadow-sm" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="row g-0">
+            <!-- Left Image -->
+            <div class="col-md-6 bg-light d-flex align-items-center justify-content-center position-relative">
+              <span id="qvDiscountBadge" class="discount-badge fs-6 px-3 py-1">-45% OFF</span>
+              <img id="qvImage" src="" alt="Product" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 360px; max-height: 460px;" onerror="handleImgError(this)" />
+            </div>
+
+            <!-- Right Details -->
+            <div class="col-md-6 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="mall-badge">LazMall</span>
+                  <span id="qvCategory" class="badge bg-light text-secondary border">Category</span>
+                  <span id="qvWarehouse" class="badge bg-info-subtle text-info-emphasis small">Manila Hub</span>
+                </div>
+
+                <h4 id="qvTitle" class="fw-bold mb-2">Product Title</h4>
+
+                <!-- Rating & Sold -->
+                <div class="d-flex align-items-center gap-3 small mb-3">
+                  <span class="text-warning fw-bold">
+                    <i class="bi bi-star-fill"></i> <span id="qvRating">4.9</span>
+                  </span>
+                  <span class="text-muted">|</span>
+                  <span class="text-secondary"><strong id="qvSold">1.2k</strong> Sold</span>
+                  <span class="text-muted">|</span>
+                  <span class="text-success fw-semibold"><i class="bi bi-check-circle-fill"></i> <span id="qvStock">34</span> in stock</span>
+                </div>
+
+                <!-- Price Box -->
+                <div class="p-3 rounded-3 mb-3" style="background: var(--laz-gradient-soft);">
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span id="qvPrice" class="fs-2 fw-extrabold text-danger">₱899</span>
+                    <span id="qvOriginalPrice" class="price-original fs-6">₱1,699</span>
+                  </div>
+                  <div class="small text-secondary mt-1">
+                    <i class="bi bi-truck text-danger me-1"></i> Free shipping on orders over ₱1,500 or use code <strong>FREESHIP</strong>
+                  </div>
+                </div>
+
+                <p id="qvDescription" class="small text-secondary mb-3">
+                  Product description goes here.
+                </p>
+
+                <!-- Variant / Size Selector -->
+                <div class="mb-3">
+                  <label class="small fw-bold text-uppercase text-secondary d-block mb-1">
+                    Select Size / Edition: <span id="qvSelectedSizeLabel" class="text-dark">M</span>
+                  </label>
+                  <div id="qvSizesContainer" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Color Selector -->
+                <div class="mb-3">
+                  <label class="small fw-bold text-uppercase text-secondary d-block mb-1">
+                    Select Color: <span id="qvSelectedColorLabel" class="text-dark">Obsidian Black</span>
+                  </label>
+                  <div id="qvColorsContainer" class="d-flex align-items-center gap-2"></div>
+                </div>
+
+                <!-- Quantity Stepper -->
+                <div class="mb-4">
+                  <label class="small fw-bold text-uppercase text-secondary d-block mb-1">Quantity</label>
+                  <div class="input-group" style="width: 135px;">
+                    <button class="btn btn-outline-secondary fw-bold" type="button" onclick="changeQvQty(-1)">-</button>
+                    <input type="text" id="qvQtyInput" class="form-control text-center fw-bold" value="1" readonly />
+                    <button class="btn btn-outline-secondary fw-bold" type="button" onclick="changeQvQty(1)">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-danger px-3" id="qvWishlistBtn" onclick="toggleWishlistFromModal()" title="Save to Wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <button class="btn btn-laz-outline flex-grow-1 py-2.5" onclick="addFromQuickView(false)">
+                  <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                </button>
+                <button class="btn btn-laz flex-grow-1 py-2.5" onclick="addFromQuickView(true)">
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OFFCANVAS 2: FULL SHOPPING CART DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" style="width: 440px; max-width: 100vw;">
+    <div class="offcanvas-header text-white" style="background: var(--laz-gradient);">
+      <h5 class="offcanvas-title fw-bold">
+        <i class="bi bi-cart3 me-2"></i>Shopping Cart (<span id="drawerCartCount">0</span>)
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-3 bg-light">
+      <!-- Select All Bar -->
+      <div id="cartSelectAllBar" class="bg-white p-2.5 rounded-3 border mb-2.5 d-flex justify-content-between align-items-center">
+        <div class="form-check mb-0">
+          <input class="form-check-input" type="checkbox" id="selectAllCartCheckbox" checked onchange="toggleSelectAllCart(this.checked)" />
+          <label class="form-check-label small fw-bold" for="selectAllCartCheckbox">
+            Select All Items (<span id="selectedCartItemsCount">0</span> selected)
+          </label>
+        </div>
+        <button class="btn btn-sm text-danger p-0 small fw-semibold" onclick="removeSelectedCartItems()">
+          <i class="bi bi-trash3"></i> Remove Selected
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto d-flex flex-column gap-2.5 pe-1">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="emptyCartState" class="text-center my-auto py-5 d-none">
+        <i class="bi bi-bag-x display-3 text-muted"></i>
+        <h6 class="fw-bold mt-3">Your LazaDrop cart is empty</h6>
+        <p class="small text-muted">Add trendy streetwear or tech deals to get started!</p>
+        <button class="btn btn-laz px-4" data-bs-dismiss="offcanvas">Start Shopping</button>
+      </div>
+
+      <!-- Voucher & Totals Footer -->
+      <div id="cartSummaryFooter" class="bg-white border rounded-4 p-3 mt-3 shadow-sm">
+        <!-- Promo Code Input -->
+        <label class="small fw-bold text-secondary mb-1">
+          <i class="bi bi-ticket-perforated-fill text-danger me-1"></i>Promo / Voucher Code
+        </label>
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="voucherInput" class="form-control text-uppercase fw-semibold" placeholder="Enter WELCOME100 or FREESHIP" />
+          <button class="btn btn-dark fw-bold px-3" type="button" onclick="applyVoucherCode()">Apply</button>
+        </div>
+        <!-- Quick Apply Chips -->
+        <div class="d-flex gap-1.5 flex-wrap mb-2.5">
+          <button type="button" class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1" style="cursor:pointer;" onclick="quickFillVoucher('WELCOME100')">
+            + WELCOME100 (₱100 OFF)
+          </button>
+          <button type="button" class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1" style="cursor:pointer;" onclick="quickFillVoucher('FREESHIP')">
+            + FREESHIP (Free Delivery)
+          </button>
+        </div>
+        <div id="activeVoucherAlert" class="small text-success fw-semibold mb-2 d-none"></div>
+
+        <!-- Price Breakdown -->
+        <div class="border-top pt-2 small d-flex flex-column gap-1">
+          <div class="d-flex justify-content-between">
+            <span class="text-secondary">Selected Subtotal:</span>
+            <span class="fw-bold" id="cartSubtotalDisplay">₱0</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-secondary">Shipping Fee:</span>
+            <span class="fw-semibold" id="cartShippingDisplay">₱55</span>
+          </div>
+          <div class="d-flex justify-content-between text-success" id="cartDiscountRow">
+            <span>Voucher Discount:</span>
+            <span class="fw-bold" id="cartDiscountDisplay">-₱0</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-1">
+            <span class="fw-bold fs-6">Total Payment:</span>
+            <span class="fw-extrabold fs-4 text-danger" id="cartTotalDisplay">₱0</span>
+          </div>
+        </div>
+
+        <button id="proceedCheckoutBtn" class="btn btn-laz w-100 py-2.5 mt-3 fs-6" onclick="openCheckoutModal()">
+          Proceed to Checkout (<span id="checkoutBtnCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: WISHLIST MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="wishlistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow" style="border-radius: 18px;">
+        <div class="modal-header text-white" style="background: var(--laz-gradient);">
+          <h5 class="modal-title fw-bold"><i class="bi bi-heart-fill me-2"></i>My Saved Wishlist</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 bg-light" id="wishlistModalBody">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CHECKOUT MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
+        <div class="modal-header text-white" style="background: var(--laz-gradient);">
+          <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Secure Dropship Checkout</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="checkoutForm" onsubmit="submitCheckoutOrder(event)">
+            <div class="row g-4">
+              <!-- Customer Delivery Info -->
+              <div class="col-md-7">
+                <h6 class="fw-bold text-uppercase text-secondary small mb-3">1. Delivery Information</h6>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Full Name *</label>
+                  <input type="text" id="chkFullName" class="form-control" placeholder="e.g., Juan Dela Cruz" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Mobile Number (PH) *</label>
+                  <input type="tel" id="chkPhone" class="form-control" placeholder="e.g., 0917 123 4567" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Complete Delivery Address *</label>
+                  <textarea id="chkAddress" class="form-control" rows="2" placeholder="House/Unit No., Street, Barangay, City, Province" required></textarea>
+                </div>
+
+                <h6 class="fw-bold text-uppercase text-secondary small mt-4 mb-2">2. Payment Method</h6>
+                <div class="d-flex flex-column gap-2">
+                  <label class="border rounded-3 p-2.5 d-flex align-items-center gap-2 bg-light" style="cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" checked class="form-check-input mt-0" />
+                    <i class="bi bi-cash-coin text-success fs-5"></i>
+                    <div>
+                      <div class="fw-bold small">Cash on Delivery (COD)</div>
+                      <div class="text-muted" style="font-size: 0.75rem;">Pay in cash when your parcel arrives at your doorstep</div>
+                    </div>
+                  </label>
+
+                  <label class="border rounded-3 p-2.5 d-flex align-items-center gap-2 bg-light" style="cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="GCash E-Wallet" class="form-check-input mt-0" />
+                    <i class="bi bi-phone-fill text-primary fs-5"></i>
+                    <div>
+                      <div class="fw-bold small">GCash Express</div>
+                      <div class="text-muted" style="font-size: 0.75rem;">Instant mobile wallet confirmation</div>
+                    </div>
+                  </label>
+
+                  <label class="border rounded-3 p-2.5 d-flex align-items-center gap-2 bg-light" style="cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="form-check-input mt-0" />
+                    <i class="bi bi-credit-card-2-front-fill text-warning fs-5"></i>
+                    <div>
+                      <div class="fw-bold small">Credit / Debit Card</div>
+                      <div class="text-muted" style="font-size: 0.75rem;">Visa, Mastercard, JCB</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Order Summary -->
+              <div class="col-md-5">
+                <div class="bg-light border rounded-4 p-3 h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h6 class="fw-bold text-uppercase text-secondary small mb-3">Order Summary</h6>
+                    <div id="checkoutItemsList" class="d-flex flex-column gap-2 mb-3" style="max-height: 220px; overflow-y: auto;">
+                      <!-- Populated via JS -->
+                    </div>
+                  </div>
+
+                  <div class="border-top pt-2.5 small">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="text-secondary">Merchandise Subtotal:</span>
+                      <span class="fw-bold" id="chkSubtotal">₱0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="text-secondary">Shipping Fee:</span>
+                      <span class="fw-semibold" id="chkShipping">₱55</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-success mb-2">
+                      <span>Voucher Discount:</span>
+                      <span class="fw-bold" id="chkDiscount">-₱0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                      <span class="fw-bold fs-6">Total to Pay:</span>
+                      <span class="fw-extrabold fs-4 text-danger" id="chkTotal">₱0</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-laz w-100 py-2.5 mt-3 fw-bold">
+                      <i class="bi bi-bag-check-fill me-1"></i> Place Order Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: MY ORDERS & DROPSHIPPING TRACKER SIMULATION                  -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="ordersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
+        <div class="modal-header text-white" style="background: var(--laz-gradient);">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-box-seam-fill me-2"></i>My Orders &amp; Live Dropship Tracker
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4 bg-light" id="ordersModalBody">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: MOCK AUTHENTICATION (LOGIN / REGISTER / PROFILE)             -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header text-white" style="background: var(--laz-gradient);">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-badge-fill me-2"></i>LazaDrop Account</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Tabs for Login / Register -->
+          <ul class="nav nav-pills nav-fill mb-3 bg-light p-1 rounded-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-bold" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">Sign In</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-bold" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">Create Account</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Login Form -->
+            <div class="tab-pane fade show active" id="loginPane">
+              <form onsubmit="handleMockLogin(event)">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Email Address</label>
+                  <input type="email" id="loginEmail" class="form-control" placeholder="buyer@lazadrop.ph" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-laz w-100 py-2 mb-2">Sign In</button>
+              </form>
+              <div class="text-center my-2 small text-muted">or test instantly</div>
+              <button type="button" class="btn btn-outline-dark w-100 btn-sm fw-bold py-2" onclick="loginAsDemoUser()">
+                <i class="bi bi-lightning-fill text-warning me-1"></i> 1-Click Demo Buyer Login
+              </button>
+            </div>
+
+            <!-- Register Form -->
+            <div class="tab-pane fade" id="registerPane">
+              <form onsubmit="handleMockRegister(event)">
+                <div class="mb-2.5">
+                  <label class="form-label small fw-bold">Full Name</label>
+                  <input type="text" id="regName" class="form-control" placeholder="Maria Clara" required />
+                </div>
+                <div class="mb-2.5">
+                  <label class="form-label small fw-bold">Email Address</label>
+                  <input type="email" id="regEmail" class="form-control" placeholder="maria@example.com" required />
+                </div>
+                <div class="mb-2.5">
+                  <label class="form-label small fw-bold">Mobile Number</label>
+                  <input type="tel" id="regPhone" class="form-control" placeholder="0918 555 8899" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Default Delivery Address</label>
+                  <input type="text" id="regAddress" class="form-control" placeholder="BGC, Taguig City, Metro Manila" required />
+                </div>
+                <button type="submit" class="btn btn-laz w-100 py-2">Create Free Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOOTSTRAP TOAST CONTAINER                                             -->
+  <!-- ===================================================================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" style="border-radius: 12px;">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2" id="toastMessageBody">
+          <i class="bi bi-check-circle-fill text-warning fs-5"></i>
+          <span>Action completed!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /**
+     * =========================================================================
+     * LAZADROP PH - COMPLETE CLIENT-SIDE E-COMMERCE & DROPSHIPPING ENGINE
+     * =========================================================================
+     */
+
+    // 1. PRODUCT CATALOG DATA (14 Realistic Curated Items)
+    const PRODUCTS = [
+      {
+        id: 101,
+        title: "Tokyo Drift Heavyweight Oversized Graphic Tee (280GSM)",
+        category: "Men's Apparel",
+        price: 449,
+        originalPrice: 899,
+        rating: 4.9,
+        sold: 3420,
+        stock: 48,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: true,
+        sizes: ["S", "M", "L", "XL"],
+        colors: [
+          { name: "Washed Charcoal", hex: "#2d3134" },
+          { name: "Off-White Cream", hex: "#f5f2eb" },
+          { name: "Cyber Cobalt", hex: "#1d4ed8" }
+        ],
+        image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+        description: "Crafted from 280GSM combed cotton with drop-shoulder boxy streetwear silhouette and puff-print back typography."
+      },
+      {
+        id: 102,
+        title: "AeroPulse Pro ANC Wireless Noise-Cancelling Earbuds",
+        category: "Gadgets",
+        price: 1199,
+        originalPrice: 2499,
+        rating: 4.8,
+        sold: 5180,
+        stock: 25,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: true,
+        sizes: ["Standard Edition", "With Silicone Case"],
+        colors: [
+          { name: "Obsidian Black", hex: "#111827" },
+          { name: "Arctic White", hex: "#f8fafc" }
+        ],
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80",
+        description: "Hybrid -42dB Active Noise Cancellation, Bluetooth 5.4 low-latency gaming mode, and 36-hour total charging case battery."
+      },
+      {
+        id: 103,
+        title: "CloudStride Retro Chunky Runner Sneakers",
+        category: "Accessories",
+        price: 1499,
+        originalPrice: 2890,
+        rating: 4.9,
+        sold: 2150,
+        stock: 19,
+        warehouse: "Seoul Express Hub",
+        isFlashDeal: false,
+        sizes: ["EU 39", "EU 40", "EU 41", "EU 42", "EU 43"],
+        colors: [
+          { name: "Triple White/Grey", hex: "#e2e8f0" },
+          { name: "Shadow Onyx", hex: "#1e293b" }
+        ],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        description: "Breathable mesh upper with high-rebound EVA midsole cushioning built for all-day urban walking."
+      },
+      {
+        id: 104,
+        title: "Seoul Chic Cropped Ribbed Knit Cardigan & Camisole Set",
+        category: "Women's Fashion",
+        price: 589,
+        originalPrice: 1150,
+        rating: 4.9,
+        sold: 4110,
+        stock: 36,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["XS", "S", "M", "L"],
+        colors: [
+          { name: "Blush Rose", hex: "#f472b6" },
+          { name: "Mocha Latte", hex: "#a88267" },
+          { name: "Midnight Black", hex: "#18181b" }
+        ],
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+        description: "Soft stretchable Korean-inspired ribbed knit two-piece set flattering for casual dates or office layering."
+      },
+      {
+        id: 105,
+        title: "TechWear Multi-Pocket Parachute Cargo Pants",
+        category: "Men's Apparel",
+        price: 799,
+        originalPrice: 1499,
+        rating: 4.7,
+        sold: 1890,
+        stock: 31,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["S", "M", "L", "XL"],
+        colors: [
+          { name: "Tactical Black", hex: "#171717" },
+          { name: "Olive Drab", hex: "#4d5d3b" },
+          { name: "Sand Khaki", hex: "#c2b280" }
+        ],
+        image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80",
+        description: "Water-repellent lightweight nylon ripstop fabric with 6 utility gusset pockets and adjustable ankle toggle cords."
+      },
+      {
+        id: 106,
+        title: "ApexFit AMOLED Smartwatch with Bluetooth Calling & SpO2",
+        category: "Gadgets",
+        price: 1699,
+        originalPrice: 3299,
+        rating: 4.8,
+        sold: 2940,
+        stock: 22,
+        warehouse: "Shenzhen Hub",
+        isFlashDeal: false,
+        sizes: ["42mm Strap", "46mm Strap"],
+        colors: [
+          { name: "Space Gray", hex: "#374151" },
+          { name: "Starlight Gold", hex: "#e5c185" }
+        ],
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        description: "1.96-inch Always-On Retina AMOLED display, IP68 waterproof rating, 100+ sports modes, and 10-day standby."
+      },
+      {
+        id: 107,
+        title: "UrbanNomad Waterproof Anti-Theft Crossbody Chest Bag",
+        category: "Accessories",
+        price: 429,
+        originalPrice: 850,
+        rating: 4.8,
+        sold: 6320,
+        stock: 55,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["Standard 5L"],
+        colors: [
+          { name: "Stealth Black", hex: "#111827" },
+          { name: "Slate Grey", hex: "#64748b" }
+        ],
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        description: "Scratch-resistant Oxford fabric with hidden RFID passport pocket, USB external charging port, and magnetic buckle."
+      },
+      {
+        id: 108,
+        title: "Harajuku Colorblock Windbreaker Street Jacket",
+        category: "Women's Fashion",
+        price: 899,
+        originalPrice: 1750,
+        rating: 4.9,
+        sold: 1540,
+        stock: 18,
+        warehouse: "Seoul Express Hub",
+        isFlashDeal: false,
+        sizes: ["S", "M", "L"],
+        colors: [
+          { name: "Lilac / Cream", hex: "#c084fc" },
+          { name: "Mint / Charcoal", hex: "#34d399" }
+        ],
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+        description: "Windproof and drizzle-resistant retro track jacket with breathable mesh lining and high funnel collar."
+      },
+      {
+        id: 109,
+        title: "MagCharge 10,000mAh Magnetic Wireless Slim Powerbank",
+        category: "Gadgets",
+        price: 949,
+        originalPrice: 1799,
+        rating: 4.8,
+        sold: 3870,
+        stock: 40,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["10,000mAh PD 22.5W"],
+        colors: [
+          { name: "Titanium Grey", hex: "#4b5563" },
+          { name: "Matte White", hex: "#f1f5f9" }
+        ],
+        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=80",
+        description: "Strong N52 magnetic snap alignment with 15W wireless fast charging + 22.5W USB-C PD output and LED battery readout."
+      },
+      {
+        id: 110,
+        title: "Y2K Crescent Faux-Leather Shoulder Hobo Bag",
+        category: "Women's Fashion",
+        price: 499,
+        originalPrice: 999,
+        rating: 4.7,
+        sold: 2790,
+        stock: 29,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["Medium"],
+        colors: [
+          { name: "Glossy Noir", hex: "#09090b" },
+          { name: "Butter Vanilla", hex: "#fef3c7" },
+          { name: "Cherry Wine", hex: "#9f1239" }
+        ],
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+        description: "Minimalist vegan pebble leather underarm bag with silver hardware zipper and detachable crossbody strap."
+      },
+      {
+        id: 111,
+        title: "Kyoto Linen Relaxed Resort Camp-Collar Shirt",
+        category: "Men's Apparel",
+        price: 529,
+        originalPrice: 980,
+        rating: 4.8,
+        sold: 1620,
+        stock: 33,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["S", "M", "L", "XL"],
+        colors: [
+          { name: "Sage Green", hex: "#84a98c" },
+          { name: "Oatmeal Beige", hex: "#e6ccb2" },
+          { name: "Navy Ink", hex: "#1e3a8a" }
+        ],
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
+        description: "Breathable cotton-linen blend tailored for tropical Philippine weather. Wrinkle-resistant and ultra-soft."
+      },
+      {
+        id: 112,
+        title: "Veloce Polarized UV400 Retro Square Sunglasses",
+        category: "Accessories",
+        price: 299,
+        originalPrice: 699,
+        rating: 4.9,
+        sold: 7450,
+        stock: 64,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["One Size Fits All"],
+        colors: [
+          { name: "Tortoise Amber", hex: "#78350f" },
+          { name: "Jet Black", hex: "#111827" }
+        ],
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
+        description: "HD polarized anti-glare lenses with lightweight TR90 acetate frame, microfiber pouch, and hard travel case."
+      },
+      {
+        id: 113,
+        title: "KeyChronos 75% RGB Hot-Swappable Mechanical Keyboard",
+        category: "Gadgets",
+        price: 1899,
+        originalPrice: 3490,
+        rating: 4.9,
+        sold: 1320,
+        stock: 15,
+        warehouse: "Shenzhen Hub",
+        isFlashDeal: false,
+        sizes: ["Red Linear Switch", "Brown Tactile Switch"],
+        colors: [
+          { name: "Retro Gray/Orange", hex: "#ea580c" },
+          { name: "Phantom Black", hex: "#18181b" }
+        ],
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+        description: "Tri-mode wireless (2.4GHz / Bluetooth 5.1 / USB-C), gasket-mounted sound dampening, and PBT double-shot keycaps."
+      },
+      {
+        id: 114,
+        title: "BreezeFlow High-Waist Pleated Wide-Leg Trousers",
+        category: "Women's Fashion",
+        price: 649,
+        originalPrice: 1290,
+        rating: 4.8,
+        sold: 3180,
+        stock: 27,
+        warehouse: "Manila Local Hub",
+        isFlashDeal: false,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        colors: [
+          { name: "Cream Ivory", hex: "#fafaf9" },
+          { name: "Espresso Brown", hex: "#44403c" },
+          { name: "Charcoal Black", hex: "#1c1917" }
+        ],
+        image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+        description: "Flowy tailored drape fabric that elongates legs effortlessly. Includes hidden elastic back waistband for comfort."
+      }
+    ];
+
+    // 2. APPLICATION STATE & LOCALSTORAGE KEYS
+    const STORAGE_KEYS = {
+      CART: "lazadrop_cart_v1",
+      WISHLIST: "lazadrop_wishlist_v1",
+      USER: "lazadrop_user_v1",
+      ORDERS: "lazadrop_orders_v1",
+      VOUCHER: "lazadrop_voucher_v1"
+    };
+
+    let state = {
+      cart: [],
+      wishlist: [],
+      user: null,
+      orders: [],
+      appliedVoucher: null,
+      filters: {
+        category: "All",
+        search: "",
+        minPrice: null,
+        maxPrice: null,
+        sort: "featured"
+      },
+      quickView: {
+        productId: null,
+        selectedSize: null,
+        selectedColor: null,
+        qty: 1
+      }
+    };
+
+    // Bootstrap Modal/Offcanvas/Toast Instances
+    let quickViewModalInstance = null;
+    let checkoutModalInstance = null;
+    let ordersModalInstance = null;
+    let authModalInstance = null;
+    let wishlistModalInstance = null;
+    let cartOffcanvasInstance = null;
+    let toastInstance = null;
+
+    // 3. INITIALIZATION ON WINDOW LOAD
+    window.addEventListener("DOMContentLoaded", () => {
+      loadPersistedState();
+      initBootstrapComponents();
+      setupEventListeners();
+      startFlashCountdown();
+
+      renderFlashDeals();
+      applyFilters();
+      updateHeaderBadges();
+      renderAuthHeader();
+      renderCartDrawer();
+    });
+
+    function initBootstrapComponents() {
+      quickViewModalInstance = new bootstrap.Modal(document.getElementById("quickViewModal"));
+      checkoutModalInstance = new bootstrap.Modal(document.getElementById("checkoutModal"));
+      ordersModalInstance = new bootstrap.Modal(document.getElementById("ordersModal"));
+      authModalInstance = new bootstrap.Modal(document.getElementById("authModal"));
+      wishlistModalInstance = new bootstrap.Modal(document.getElementById("wishlistModal"));
+      cartOffcanvasInstance = bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("cartOffcanvas"));
+      toastInstance = new bootstrap.Toast(document.getElementById("liveToast"), { delay: 2800 });
+    }
+
+    function loadPersistedState() {
+      try {
+        state.cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [];
+        state.wishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || [];
+        state.user = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || null;
+        state.orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+        state.appliedVoucher = localStorage.getItem(STORAGE_KEYS.VOUCHER) || null;
+      } catch (err) {
+        console.error("Failed to parse localStorage state:", err);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+      if (state.appliedVoucher) {
+        localStorage.setItem(STORAGE_KEYS.VOUCHER, state.appliedVoucher);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.VOUCHER);
+      }
+      updateHeaderBadges();
+    }
+
+    // 4. EVENT LISTENERS
+    function setupEventListeners() {
+      const searchInput = document.getElementById("liveSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const navCatSelect = document.getElementById("navCategorySelect");
+
+      searchInput.addEventListener("input", (e) => {
+        state.filters.search = e.target.value.trim();
+        clearBtn.classList.toggle("d-none", state.filters.search.length === 0);
+        applyFilters();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.filters.search = "";
+        clearBtn.classList.add("d-none");
+        applyFilters();
+      });
+
+      navCatSelect.addEventListener("change", (e) => {
+        selectCategory(e.target.value);
+      });
+    }
+
+    // 5. UTILITY FORMATTERS & IMAGE FALLBACK
+    function formatPeso(amount) {
+      return "₱" + Number(amount).toLocaleString("en-PH");
+    }
+
+    function calcDiscountPercent(price, original) {
+      return Math.round(((original - price) / original) * 100);
+    }
+
+    function formatSoldCount(num) {
+      return num >= 1000 ? (num / 1000).toFixed(1) + "k" : num;
+    }
+
+    function handleImgError(imgEl) {
+      imgEl.onerror = null;
+      imgEl.src = "https://placehold.co/600x600/ff5500/ffffff?text=LazaDrop+PH";
+    }
+
+    function showToast(message, iconClass = "bi-check-circle-fill text-warning") {
+      const body = document.getElementById("toastMessageBody");
+      body.innerHTML = `<i class="bi ${iconClass} fs-5"></i><span>${message}</span>`;
+      toastInstance.show();
+    }
+
+    // 6. FLASH DEALS COUNTDOWN TIMER
+    function startFlashCountdown() {
+      let totalSeconds = 4 * 3600 + 38 * 60 + 59;
+      setInterval(() => {
+        if (totalSeconds <= 0) totalSeconds = 5 * 3600;
+        totalSeconds--;
+        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSeconds % 60).padStart(2, "0");
+        document.getElementById("cdHours").textContent = h;
+        document.getElementById("cdMinutes").textContent = m;
+        document.getElementById("cdSeconds").textContent = s;
+      }, 1000);
+    }
+
+    function renderFlashDeals() {
+      const container = document.getElementById("flashDealsContainer");
+      const flashItems = PRODUCTS.filter((p) => p.isFlashDeal).slice(0, 2);
+
+      container.innerHTML = flashItems
+        .map((item) => {
+          const disc = calcDiscountPercent(item.price, item.originalPrice);
+          return `
+          <div class="col-6">
+            <div class="flash-mini-card p-2 h-100 d-flex flex-column justify-content-between" onclick="openQuickView(${item.id})">
+              <div class="position-relative mb-2 rounded-3 overflow-hidden" style="height: 115px;">
+                <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size:0.68rem;">-${disc}%</span>
+                <img src="${item.image}" alt="${item.title}" class="w-100 h-100" style="object-fit: cover;" onerror="handleImgError(this)" />
+              </div>
+              <div>
+                <div class="small fw-semibold text-truncate mb-1">${item.title}</div>
+                <div class="d-flex align-items-baseline justify-content-between">
+                  <span class="fw-extrabold text-danger">${formatPeso(item.price)}</span>
+                  <span class="price-original" style="font-size:0.72rem;">${formatPeso(item.originalPrice)}</span>
+                </div>
+                <div class="progress mt-1.5" style="height: 6px; border-radius: 99px;">
+                  <div class="progress-bar bg-danger" style="width: 82%;"></div>
+                </div>
+                <div class="text-muted mt-1" style="font-size: 0.68rem;">82% Claimed</div>
+              </div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    // 7. PRODUCT CATALOG FILTERING, SORTING & RENDERING
+    function selectCategory(category) {
+      state.filters.category = category;
+
+      // Sync pill buttons
+      document.querySelectorAll("#categoryPillsContainer .cat-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+      });
+
+      // Sync navbar dropdown
+      document.getElementById("navCategorySelect").value = category;
+      applyFilters();
+    }
+
+    function scrollToCatalog(category) {
+      selectCategory(category);
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setPricePreset(min, max) {
+      document.getElementById("minPriceInput").value = min;
+      document.getElementById("maxPriceInput").value = max;
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      state.filters = {
+        category: "All",
+        search: "",
+        minPrice: null,
+        maxPrice: null,
+        sort: "featured"
+      };
+      document.getElementById("liveSearchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("d-none");
+      document.getElementById("minPriceInput").value = "";
+      document.getElementById("maxPriceInput").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      selectCategory("All");
+    }
+
+    function applyFilters() {
+      const minVal = document.getElementById("minPriceInput").value;
+      const maxVal = document.getElementById("maxPriceInput").value;
+      state.filters.minPrice = minVal !== "" ? Number(minVal) : null;
+      state.filters.maxPrice = maxVal !== "" ? Number(maxVal) : null;
+      state.filters.sort = document.getElementById("sortSelect").value;
+
+      let filtered = PRODUCTS.filter((product) => {
+        // Category check
+        if (state.filters.category !== "All" && product.category !== state.filters.category) {
+          return false;
+        }
+        // Search query check
+        if (state.filters.search) {
+          const q = state.filters.search.toLowerCase();
+          const matchTitle = product.title.toLowerCase().includes(q);
+          const matchCat = product.category.toLowerCase().includes(q);
+          const matchDesc = product.description.toLowerCase().includes(q);
+          if (!matchTitle && !matchCat && !matchDesc) return false;
+        }
+        // Min / Max price check
+        if (state.filters.minPrice !== null && product.price < state.filters.minPrice) {
+          return false;
+        }
+        if (state.filters.maxPrice !== null && product.price > state.filters.maxPrice) {
+          return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      switch (state.filters.sort) {
+        case "price-asc":
+          filtered.sort((a, b) => a.price - b.price);
+          break;
+        case "price-desc":
+          filtered.sort((a, b) => b.price - a.price);
+          break;
+        case "rating":
+          filtered.sort((a, b) => b.rating - a.rating);
+          break;
+        case "bestselling":
+          filtered.sort((a, b) => b.sold - a.sold);
+          break;
+        default:
+          break;
+      }
+
+      renderProductGrid(filtered);
+    }
+
+    function renderProductGrid(productsList) {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptyCatalogState");
+      document.getElementById("productCountLabel").textContent = productsList.length;
+
+      if (productsList.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("d-none");
+        return;
+      }
+
+      emptyState.classList.add("d-none");
+
+      grid.innerHTML = productsList
+        .map((product) => {
+          const discount = calcDiscountPercent(product.price, product.originalPrice);
+          const isWishlisted = state.wishlist.includes(product.id);
+
+          return `
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="product-card">
+              <div class="product-img-wrap" onclick="openQuickView(${product.id})">
+                <span class="discount-badge">-${discount}%</span>
+                <button type="button"
+                  class="wishlist-float-btn ${isWishlisted ? "active" : ""}"
+                  onclick="event.stopPropagation(); toggleWishlist(${product.id})"
+                  title="${isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}">
+                  <i class="bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}"></i>
+                </button>
+                <img src="${product.image}" alt="${product.title}" loading="lazy" onerror="handleImgError(this)" />
+              </div>
+
+              <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted" style="font-size: 0.72rem;">${product.category}</span>
+                    <span class="badge bg-light text-secondary border" style="font-size: 0.66rem;">${product.warehouse.split(" ")[0]}</span>
+                  </div>
+
+                  <h3 class="product-title mb-2" onclick="openQuickView(${product.id})">
+                    <span class="mall-badge">LazMall</span>${product.title}
+                  </h3>
+                </div>
+
+                <div>
+                  <div class="d-flex align-items-baseline gap-2 mb-1">
+                    <span class="price-current">${formatPeso(product.price)}</span>
+                    <span class="price-original">${formatPeso(product.originalPrice)}</span>
+                  </div>
+
+                  <div class="d-flex align-items-center justify-content-between small text-muted mb-2.5" style="font-size: 0.76rem;">
+                    <span>
+                      <i class="bi bi-star-fill text-warning"></i>
+                      <strong class="text-dark">${product.rating}</strong>
+                    </span>
+                    <span>${formatSoldCount(product.sold)} sold</span>
+                  </div>
+
+                  <div class="d-flex gap-1.5">
+                    <button class="btn btn-sm btn-laz-outline flex-grow-1 py-1.5" onclick="quickAddDefaultToCart(${product.id})">
+                      <i class="bi bi-cart-plus"></i> Add
+                    </button>
+                    <button class="btn btn-sm btn-laz px-2.5 py-1.5" onclick="openQuickView(${product.id})">
+                      Quick View
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    // 8. QUICK-VIEW MODAL LOGIC
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.quickView = {
+        productId: product.id,
+        selectedSize: product.sizes[0],
+        selectedColor: product.colors[0].name,
+        qty: 1
+      };
+
+      const discount = calcDiscountPercent(product.price, product.originalPrice);
+
+      document.getElementById("qvImage").src = product.image;
+      document.getElementById("qvDiscountBadge").textContent = `-${discount}% OFF`;
+      document.getElementById("qvCategory").textContent = product.category;
+      document.getElementById("qvWarehouse").textContent = product.warehouse;
+      document.getElementById("qvTitle").textContent = product.title;
+      document.getElementById("qvRating").textContent = product.rating;
+      document.getElementById("qvSold").textContent = formatSoldCount(product.sold);
+      document.getElementById("qvStock").textContent = product.stock;
+      document.getElementById("qvPrice").textContent = formatPeso(product.price);
+      document.getElementById("qvOriginalPrice").textContent = formatPeso(product.originalPrice);
+      document.getElementById("qvDescription").textContent = product.description;
+      document.getElementById("qvQtyInput").value = 1;
+
+      renderQuickViewVariants(product);
+      updateQvWishlistIcon();
+      quickViewModalInstance.show();
+    }
+
+    function renderQuickViewVariants(product) {
+      document.getElementById("qvSelectedSizeLabel").textContent = state.quickView.selectedSize;
+      document.getElementById("qvSelectedColorLabel").textContent = state.quickView.selectedColor;
+
+      // Render sizes
+      const sizesBox = document.getElementById("qvSizesContainer");
+      sizesBox.innerHTML = product.sizes
+        .map(
+          (sz) => `
+          <button type="button"
+            class="variant-btn ${state.quickView.selectedSize === sz ? "active" : ""}"
+            onclick="selectQvSize('${sz.replace(/'/g, "\\'")}')">
+            ${sz}
+          </button>
+        `
+        )
+        .join("");
+
+      // Render colors
+      const colorsBox = document.getElementById("qvColorsContainer");
+      colorsBox.innerHTML = product.colors
+        .map(
+          (clr) => `
+          <div class="color-swatch ${state.quickView.selectedColor === clr.name ? "active" : ""}"
+            style="background-color: ${clr.hex};"
+            title="${clr.name}"
+            onclick="selectQvColor('${clr.name.replace(/'/g, "\\'")}')">
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectQvSize(size) {
+      state.quickView.selectedSize = size;
+      const product = PRODUCTS.find((p) => p.id === state.quickView.productId);
+      renderQuickViewVariants(product);
+    }
+
+    function selectQvColor(colorName) {
+      state.quickView.selectedColor = colorName;
+      const product = PRODUCTS.find((p) => p.id === state.quickView.productId);
+      renderQuickViewVariants(product);
+    }
+
+    function changeQvQty(delta) {
+      const product = PRODUCTS.find((p) => p.id === state.quickView.productId);
+      if (!product) return;
+      const nextQty = state.quickView.qty + delta;
+      if (nextQty >= 1 && nextQty <= product.stock) {
+        state.quickView.qty = nextQty;
+        document.getElementById("qvQtyInput").value = nextQty;
+      }
+    }
+
+    function updateQvWishlistIcon() {
+      const btn = document.getElementById("qvWishlistBtn");
+      const isSaved = state.wishlist.includes(state.quickView.productId);
+      btn.innerHTML = isSaved ? '<i class="bi bi-heart-fill text-danger"></i>' : '<i class="bi bi-heart"></i>';
+    }
+
+    function toggleWishlistFromModal() {
+      if (!state.quickView.productId) return;
+      toggleWishlist(state.quickView.productId);
+      updateQvWishlistIcon();
+    }
+
+    function addFromQuickView(isBuyNow) {
+      const product = PRODUCTS.find((p) => p.id === state.quickView.productId);
+      if (!product) return;
+
+      addItemToCart({
+        productId: product.id,
+        size: state.quickView.selectedSize,
+        color: state.quickView.selectedColor,
+        qty: state.quickView.qty
+      });
+
+      quickViewModalInstance.hide();
+
+      if (isBuyNow) {
+        openCheckoutModal();
+      } else {
+        cartOffcanvasInstance.show();
+      }
+    }
+
+    // 9. WISHLIST MANAGEMENT
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast("Removed from your Wishlist", "bi-heart text-secondary");
+      } else {
+        state.wishlist.push(productId);
+        showToast("Saved to your Wishlist!", "bi-heart-fill text-danger");
+      }
+      saveState();
+      applyFilters();
+      renderWishlistModal();
+    }
+
+    function renderWishlistModal() {
+      const body = document.getElementById("wishlistModalBody");
+      if (state.wishlist.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-heartbreak display-4 text-muted"></i>
+            <h6 class="fw-bold mt-3">Your Wishlist is empty</h6>
+            <p class="small text-muted">Tap the heart icon on any item to save it for later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="row g-3">
+          ${state.wishlist
+            .map((id) => {
+              const p = PRODUCTS.find((item) => item.id === id);
+              if (!p) return "";
+              return `
+              <div class="col-md-6">
+                <div class="bg-white border rounded-3 p-2.5 d-flex gap-3 align-items-center">
+                  <img src="${p.image}" alt="${p.title}" class="rounded-3" style="width: 76px; height: 76px; object-fit: cover;" onerror="handleImgError(this)" />
+                  <div class="flex-grow-1 overflow-hidden">
+                    <div class="fw-bold small text-truncate">${p.title}</div>
+                    <div class="text-danger fw-extrabold my-1">${formatPeso(p.price)}</div>
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm btn-laz px-2.5 py-1" onclick="moveWishlistToCart(${p.id})">
+                        <i class="bi bi-cart-plus"></i> Move to Cart
+                      </button>
+                      <button class="btn btn-sm btn-outline-secondary px-2 py-1" onclick="toggleWishlist(${p.id})">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function moveWishlistToCart(productId) {
+      quickAddDefaultToCart(productId);
+      wishlistModalInstance.hide();
+      cartOffcanvasInstance.show();
+    }
+
+    // 10. SHOPPING CART & VOUCHER ENGINE
+    function quickAddDefaultToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      addItemToCart({
+        productId: product.id,
+        size: product.sizes[0],
+        color: product.colors[0].name,
+        qty: 1
+      });
+    }
+
+    function addItemToCart({ productId, size, color, qty }) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const cartKey = `${productId}__${size}__${color}`;
+      const existing = state.cart.find((item) => item.cartKey === cartKey);
+
+      if (existing) {
+        existing.qty = Math.min(product.stock, existing.qty + qty);
+        existing.selected = true;
+      } else {
+        state.cart.push({
+          cartKey,
+          productId,
+          size,
+          color,
+          qty: Math.min(product.stock, qty),
+          selected: true
+        });
+      }
+
+      saveState();
+      renderCartDrawer();
+      showToast(`Added "${product.title.slice(0, 26)}..." to Cart!`);
+    }
+
+    function updateCartItemQty(cartKey, delta) {
+      const item = state.cart.find((i) => i.cartKey === cartKey);
+      if (!item) return;
+      const product = PRODUCTS.find((p) => p.id === item.productId);
+      const maxStock = product ? product.stock : 99;
+
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        removeCartItem(cartKey);
+        return;
+      }
+      if (nextQty > maxStock) {
+        showToast(`Maximum warehouse stock (${maxStock}) reached.`, "bi-exclamation-circle-fill text-warning");
+        return;
+      }
+
+      item.qty = nextQty;
+      saveState();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(cartKey) {
+      state.cart = state.cart.filter((i) => i.cartKey !== cartKey);
+      saveState();
+      renderCartDrawer();
+      showToast("Item removed from cart", "bi-trash3 text-danger");
+    }
+
+    function toggleCartItemSelect(cartKey, isChecked) {
+      const item = state.cart.find((i) => i.cartKey === cartKey);
+      if (item) {
+        item.selected = isChecked;
+        saveState();
+        renderCartDrawer();
+      }
+    }
+
+    function toggleSelectAllCart(isChecked) {
+      state.cart.forEach((item) => {
+        item.selected = isChecked;
+      });
+      saveState();
+      renderCartDrawer();
+    }
+
+    function removeSelectedCartItems() {
+      const beforeCount = state.cart.length;
+      state.cart = state.cart.filter((i) => !i.selected);
+      if (state.cart.length < beforeCount) {
+        saveState();
+        renderCartDrawer();
+        showToast("Selected items removed", "bi-trash3 text-danger");
+      }
+    }
+
+    // Voucher Codes: WELCOME100 & FREESHIP
+    function quickFillVoucher(code) {
+      document.getElementById("voucherInput").value = code;
+      applyVoucherCode();
+    }
+
+    function copyAndApplyVoucher(code) {
+      state.appliedVoucher = code;
+      document.getElementById("voucherInput").value = code;
+      saveState();
+      renderCartDrawer();
+      showToast(`Voucher "${code}" claimed and applied to your cart!`, "bi-ticket-perforated-fill text-warning");
+    }
+
+    function applyVoucherCode() {
+      const inputEl = document.getElementById("voucherInput");
+      const rawCode = inputEl.value.trim().toUpperCase();
+
+      if (!rawCode) {
+        state.appliedVoucher = null;
+        saveState();
+        renderCartDrawer();
+        return;
+      }
+
+      if (rawCode === "WELCOME100" || rawCode === "FREESHIP") {
+        state.appliedVoucher = rawCode;
+        saveState();
+        renderCartDrawer();
+        showToast(`Promo code ${rawCode} applied!`, "bi-ticket-perforated-fill text-success");
+      } else {
+        showToast("Invalid promo code. Try WELCOME100 or FREESHIP.", "bi-x-circle-fill text-danger");
+      }
+    }
+
+    function calculateCartTotals() {
+      const selectedItems = state.cart.filter((i) => i.selected);
+      let subtotal = 0;
+      let totalSelectedQty = 0;
+
+      selectedItems.forEach((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        if (product) {
+          subtotal += product.price * item.qty;
+          totalSelectedQty += item.qty;
+        }
+      });
+
+      // Base shipping ₱55 if items are selected; free over ₱1,500 or with FREESHIP
+      let shipping = selectedItems.length > 0 ? 55 : 0;
+      if (subtotal >= 1500 || state.appliedVoucher === "FREESHIP") {
+        shipping = 0;
+      }
+
+      // Discount calculation
+      let discount = 0;
+      if (state.appliedVoucher === "WELCOME100" && subtotal > 0) {
+        discount = Math.min(100, subtotal);
+      } else if (state.appliedVoucher === "FREESHIP" && selectedItems.length > 0) {
+        discount = 55; // Displays shipping savings
+      }
+
+      const finalTotal = Math.max(0, subtotal + shipping - (state.appliedVoucher === "WELCOME100" ? discount : 0));
+
+      return {
+        selectedItems,
+        totalSelectedQty,
+        subtotal,
+        shipping,
+        discount,
+        finalTotal
+      };
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItemsContainer");
+      const emptyState = document.getElementById("emptyCartState");
+      const summaryFooter = document.getElementById("cartSummaryFooter");
+      const selectAllBar = document.getElementById("cartSelectAllBar");
+
+      const totalQtyAll = state.cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("drawerCartCount").textContent = totalQtyAll;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("d-none");
+        summaryFooter.classList.add("d-none");
+        selectAllBar.classList.add("d-none");
+        return;
+      }
+
+      emptyState.classList.add("d-none");
+      summaryFooter.classList.remove("d-none");
+      selectAllBar.classList.remove("d-none");
+
+      const allSelected = state.cart.every((i) => i.selected);
+      document.getElementById("selectAllCartCheckbox").checked = allSelected;
+
+      container.innerHTML = state.cart
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.productId);
+          if (!p) return "";
+          return `
+          <div class="cart-item-card ${item.selected ? "selected" : ""}">
+            <div class="d-flex gap-2.5 align-items-center">
+              <input class="form-check-input mt-0" type="checkbox"
+                ${item.selected ? "checked" : ""}
+                onchange="toggleCartItemSelect('${item.cartKey}', this.checked)" />
+
+              <img src="${p.image}" alt="${p.title}" class="rounded-3" style="width: 66px; height: 66px; object-fit: cover;" onerror="handleImgError(this)" />
+
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="d-flex justify-content-between align-items-start gap-1">
+                  <div class="fw-bold small text-truncate">${p.title}</div>
+                  <button class="btn btn-sm text-muted p-0" onclick="removeCartItem('${item.cartKey}')" title="Remove">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+
+                <div class="text-muted mb-1.5" style="font-size: 0.74rem;">
+                  Variant: <span class="badge bg-light text-dark border">${item.size}</span>
+                  <span class="badge bg-light text-dark border">${item.color}</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-extrabold text-danger">${formatPeso(p.price * item.qty)}</span>
+
+                  <div class="input-group input-group-sm" style="width: 96px;">
+                    <button class="btn btn-outline-secondary px-2" type="button" onclick="updateCartItemQty('${item.cartKey}', -1)">-</button>
+                    <span class="form-control text-center fw-bold px-1">${item.qty}</span>
+                    <button class="btn btn-outline-secondary px-2" type="button" onclick="updateCartItemQty('${item.cartKey}', 1)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+
+      // Update Totals
+      const totals = calculateCartTotals();
+      document.getElementById("selectedCartItemsCount").textContent = totals.totalSelectedQty;
+      document.getElementById("checkoutBtnCount").textContent = totals.totalSelectedQty;
+      document.getElementById("cartSubtotalDisplay").textContent = formatPeso(totals.subtotal);
+      document.getElementById("cartShippingDisplay").textContent =
+        totals.shipping === 0 && totals.selectedItems.length > 0 ? "FREE (₱0)" : formatPeso(totals.shipping);
+
+      const voucherAlert = document.getElementById("activeVoucherAlert");
+      if (state.appliedVoucher) {
+        document.getElementById("voucherInput").value = state.appliedVoucher;
+        voucherAlert.classList.remove("d-none");
+        voucherAlert.innerHTML = `<i class="bi bi-check-circle-fill"></i> Applied: <strong>${state.appliedVoucher}</strong>`;
+      } else {
+        voucherAlert.classList.add("d-none");
+      }
+
+      document.getElementById("cartDiscountDisplay").textContent =
+        state.appliedVoucher === "WELCOME100"
+          ? `-${formatPeso(totals.discount)}`
+          : state.appliedVoucher === "FREESHIP"
+          ? "Free Shipping Applied"
+          : "-₱0";
+
+      document.getElementById("cartTotalDisplay").textContent = formatPeso(totals.finalTotal);
+      document.getElementById("proceedCheckoutBtn").disabled = totals.selectedItems.length === 0;
+    }
+
+    function updateHeaderBadges() {
+      const totalCartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("navCartBadge").textContent = totalCartQty;
+      document.getElementById("mobileCartBadge").textContent = totalCartQty;
+
+      document.getElementById("navWishlistBadge").textContent = state.wishlist.length;
+      document.getElementById("mobileWishlistBadge").textContent = state.wishlist.length;
+
+      document.getElementById("navOrdersBadge").textContent = state.orders.length;
+    }
+
+    // 11. MOCK AUTHENTICATION (LOGIN / REGISTER / LOGOUT)
+    function handleMockLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const nameFromEmail = email.split("@")[0].replace(/[._]/g, " ");
+      const formattedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+
+      state.user = {
+        name: formattedName || "LazaDrop Shopper",
+        email,
+        phone: "0917 888 2026",
+        address: "Unit 14B, High Street South, BGC, Taguig City, Metro Manila"
+      };
+      saveState();
+      renderAuthHeader();
+      authModalInstance.hide();
+      showToast(`Welcome back, ${state.user.name}!`, "bi-person-check-fill text-warning");
+    }
+
+    function loginAsDemoUser() {
+      state.user = {
+        name: "Miguel Santos",
+        email: "miguel.santos@lazadrop.ph",
+        phone: "0917 555 0199",
+        address: "42 Tomas Morato Ave, Quezon City, Metro Manila"
+      };
+      saveState();
+      renderAuthHeader();
+      authModalInstance.hide();
+      showToast("Signed in as Demo Buyer (Miguel Santos)!", "bi-person-check-fill text-warning");
+    }
+
+    function handleMockRegister(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById("regName").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        address: document.getElementById("regAddress").value.trim()
+      };
+      saveState();
+      renderAuthHeader();
+      authModalInstance.hide();
+      showToast(`Account created! Welcome, ${state.user.name}!`, "bi-person-check-fill text-success");
+    }
+
+    function logoutUser() {
+      state.user = null;
+      saveState();
+      renderAuthHeader();
+      showToast("You have been logged out.", "bi-box-arrow-right text-secondary");
+    }
+
+    function renderAuthHeader() {
+      const slot = document.getElementById("authHeaderSlot");
+      if (!state.user) {
+        slot.innerHTML = `
+          <button class="nav-icon-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+            <i class="bi bi-person-circle me-1"></i> Login
+          </button>
+        `;
+        return;
+      }
+
+      const firstName = state.user.name.split(" ")[0];
+      slot.innerHTML = `
+        <div class="dropdown">
+          <button class="nav-icon-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-check-fill text-warning me-1"></i> ${firstName}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-bold small">${state.user.name}</div>
+              <div class="text-muted" style="font-size:0.74rem;">${state.user.email}</div>
+            </li>
+            <li>
+              <a class="dropdown-item small py-2" href="#" data-bs-toggle="modal" data-bs-target="#ordersModal" onclick="renderOrdersModal()">
+                <i class="bi bi-box-seam me-2 text-danger"></i>My Orders (${state.orders.length})
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item small py-2" href="#" data-bs-toggle="modal" data-bs-target="#wishlistModal" onclick="renderWishlistModal()">
+                <i class="bi bi-heart me-2 text-danger"></i>My Wishlist (${state.wishlist.length})
+              </a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <button class="dropdown-item small py-2 text-danger fw-semibold" onclick="logoutUser()">
+                <i class="bi bi-box-arrow-right me-2"></i>Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function openAccountOrOrders() {
+      if (state.user) {
+        renderOrdersModal();
+        ordersModalInstance.show();
+      } else {
+        authModalInstance.show();
+      }
+    }
+
+    // 12. CHECKOUT & DROPSHIPPING ORDER TRACKER SIMULATION
+    function openCheckoutModal() {
+      const totals = calculateCartTotals();
+      if (totals.selectedItems.length === 0) {
+        showToast("Please select at least one item in your cart.", "bi-exclamation-circle-fill text-warning");
+        return;
+      }
+
+      cartOffcanvasInstance.hide();
+
+      // Pre-fill user details if logged in
+      if (state.user) {
+        document.getElementById("chkFullName").value = state.user.name || "";
+        document.getElementById("chkPhone").value = state.user.phone || "";
+        document.getElementById("chkAddress").value = state.user.address || "";
+      }
+
+      // Render itemized summary
+      const listEl = document.getElementById("checkoutItemsList");
+      listEl.innerHTML = totals.selectedItems
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.productId);
+          return `
+          <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded-3 border small">
+            <div class="overflow-hidden pe-2">
+              <div class="fw-bold text-truncate">${p.title}</div>
+              <div class="text-muted" style="font-size: 0.72rem;">${item.size} • ${item.color} × ${item.qty}</div>
+            </div>
+            <span class="fw-bold text-nowrap">${formatPeso(p.price * item.qty)}</span>
+          </div>
+        `;
+        })
+        .join("");
+
+      document.getElementById("chkSubtotal").textContent = formatPeso(totals.subtotal);
+      document.getElementById("chkShipping").textContent =
+        totals.shipping === 0 ? "FREE (₱0)" : formatPeso(totals.shipping);
+      document.getElementById("chkDiscount").textContent =
+        state.appliedVoucher === "WELCOME100" ? `-${formatPeso(totals.discount)}` : "-₱0";
+      document.getElementById("chkTotal").textContent = formatPeso(totals.finalTotal);
+
+      checkoutModalInstance.show();
+    }
+
+    function submitCheckoutOrder(e) {
+      e.preventDefault();
+      const totals = calculateCartTotals();
+      if (totals.selectedItems.length === 0) return;
+
+      const customerName = document.getElementById("chkFullName").value.trim();
+      const phone = document.getElementById("chkPhone").value.trim();
+      const address = document.getElementById("chkAddress").value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      // Build order snapshot
+      const orderItemsSnapshot = totals.selectedItems.map((item) => {
+        const p = PRODUCTS.find((prod) => prod.id === item.productId);
+        return {
+          productId: p.id,
+          title: p.title,
+          image: p.image,
+          price: p.price,
+          size: item.size,
+          color: item.color,
+          qty: item.qty,
+          warehouse: p.warehouse
+        };
+      });
+
+      const orderId = "LZ-" + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        orderId,
+        date: new Date().toLocaleString("en-PH", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        customerName,
+        phone,
+        address,
+        paymentMethod,
+        items: orderItemsSnapshot,
+        subtotal: totals.subtotal,
+        shipping: totals.shipping,
+        discount: state.appliedVoucher === "WELCOME100" ? totals.discount : 0,
+        total: totals.finalTotal,
+        // Dropshipping status index: 0 = Order Placed, 1 = Supplier Processing, 2 = Shipped from Warehouse, 3 = Out for Delivery
+        statusStep: 0
+      };
+
+      // Save order to top of list
+      state.orders.unshift(newOrder);
+
+      // Remove only checked-out items from cart
+      state.cart = state.cart.filter((item) => !item.selected);
+      state.appliedVoucher = null;
+
+      saveState();
+      renderCartDrawer();
+      renderAuthHeader();
+
+      checkoutModalInstance.hide();
+      showToast(`Order ${orderId} confirmed! Tracking activated.`, "bi-bag-check-fill text-success");
+
+      // Automatically open My Orders tracker modal
+      renderOrdersModal();
+      ordersModalInstance.show();
+    }
+
+    const TRACKING_STAGES = [
+      { label: "Order Placed", icon: "bi-receipt" },
+      { label: "Supplier Processing", icon: "bi-gear-wide-connected" },
+      { label: "Shipped from Warehouse", icon: "bi-building-check" },
+      { label: "Out for Delivery", icon: "bi-truck" }
+    ];
+
+    function simulateNextOrderStage(orderId) {
+      const order = state.orders.find((o) => o.orderId === orderId);
+      if (!order) return;
+
+      if (order.statusStep < TRACKING_STAGES.length - 1) {
+        order.statusStep += 1;
+        saveState();
+        renderOrdersModal();
+        showToast(
+          `Order ${orderId} updated: ${TRACKING_STAGES[order.statusStep].label}`,
+          "bi-truck text-warning"
+        );
+      }
+    }
+
+    function renderOrdersModal() {
+      const body = document.getElementById("ordersModalBody");
+
+      if (state.orders.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-box2 display-3 text-muted"></i>
+            <h6 class="fw-bold mt-3">No dropshipping orders placed yet</h6>
+            <p class="small text-muted">Checkout items from your cart to watch real-time supplier fulfillment tracking.</p>
+            <button class="btn btn-laz px-4" data-bs-dismiss="modal">Browse Deals</button>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = state.orders
+        .map((order) => {
+          const progressPercent = (order.statusStep / (TRACKING_STAGES.length - 1)) * 80;
+          const isDeliveredStage = order.statusStep === TRACKING_STAGES.length - 1;
+
+          return `
+          <div class="bg-white border rounded-4 p-3 p-md-4 mb-3 shadow-sm">
+            <!-- Order Header -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2.5 mb-3 gap-2">
+              <div>
+                <span class="badge bg-dark me-2">${order.orderId}</span>
+                <span class="small text-muted">${order.date}</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-info-subtle text-info-emphasis border">${order.paymentMethod}</span>
+                <span class="fw-extrabold text-danger">${formatPeso(order.total)}</span>
+              </div>
+            </div>
+
+            <!-- 4-Step Visual Dropshipping Progress Tracker -->
+            <div class="tracker-steps">
+              <div class="tracker-progress-bar" style="width: ${progressPercent}%;"></div>
+              ${TRACKING_STAGES.map((stage, index) => {
+                let stepClass = "";
+                if (index < order.statusStep) stepClass = "completed";
+                else if (index === order.statusStep) stepClass = "current completed";
+
+                return `
+                  <div class="tracker-step ${stepClass}">
+                    <div class="tracker-icon">
+                      <i class="bi ${stage.icon}"></i>
+                    </div>
+                    <div class="tracker-label">${stage.label}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Interactive Simulation Control -->
+            <div class="bg-light rounded-3 p-2.5 my-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border">
+              <div class="small">
+                <i class="bi bi-broadcast text-danger me-1"></i>
+                <strong>Current Status:</strong>
+                <span class="text-primary fw-bold">${TRACKING_STAGES[order.statusStep].label}</span>
+              </div>
+              ${
+                !isDeliveredStage
+                  ? `<button class="btn btn-sm btn-laz px-3" onclick="simulateNextOrderStage('${order.orderId}')">
+                      <i class="bi bi-fast-forward-fill me-1"></i> Simulate Next Delivery Stage
+                    </button>`
+                  : `<span class="badge bg-success px-3 py-2"><i class="bi bi-check-circle-fill me-1"></i> Rider Arriving Today</span>`
+              }
+            </div>
+
+            <!-- Ordered Items -->
+            <div class="d-flex flex-column gap-2 mb-2">
+              ${order.items
+                .map(
+                  (item) => `
+                <div class="d-flex align-items-center gap-2.5 small">
+                  <img src="${item.image}" alt="${item.title}" class="rounded-2" style="width: 46px; height: 46px; object-fit: cover;" onerror="handleImgError(this)" />
+                  <div class="flex-grow-1 overflow-hidden">
+                    <div class="fw-semibold text-truncate">${item.title}</div>
+                    <div class="text-muted" style="font-size: 0.74rem;">${item.size} • ${item.color} • Dispatched from ${item.warehouse}</div>
+                  </div>
+                  <div class="text-end text-nowrap">
+                    <div class="fw-bold">${formatPeso(item.price * item.qty)}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">Qty: ${item.qty}</div>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+
+            <!-- Delivery Destination -->
+            <div class="border-top pt-2 mt-2 small text-muted">
+              <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+              <strong>Deliver to:</strong> ${order.customerName} (${order.phone}) — ${order.address}
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+  </script>
+</body>
+</html>
